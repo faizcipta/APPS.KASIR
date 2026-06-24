@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasir Sederhana</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">POS Kasir</p>
+          <h1>Kasir Sederhana</h1>
+        </div>
+        <div class="shift-box">
+          <span>Shift Hari Ini</span>
+          <strong id="todaySales">Rp0</strong>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="panel sidebar">
+          <div class="section-title">
+            <h2>Produk</h2>
+            <button class="icon-button" id="resetProducts" title="Reset produk">&#8635;</button>
+          </div>
+          <label class="field">
+            <span>Cari produk</span>
+            <input id="searchInput" type="search" placeholder="Contoh: kopi" autocomplete="off" />
+          </label>
+          <div class="product-grid" id="productGrid"></div>
+        </aside>
+
+        <section class="panel cart-panel">
+          <div class="section-title">
+            <h2>Keranjang</h2>
+            <button id="clearCart" class="ghost-button">Kosongkan</button>
+          </div>
+          <div class="cart-list" id="cartList"></div>
+
+          <div class="checkout">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="subtotal">Rp0</strong>
+            </div>
+            <label class="summary-row input-row">
+              <span>Diskon</span>
+              <input id="discountInput" type="number" min="0" step="500" value="0" />
+            </label>
+            <label class="summary-row input-row">
+              <span>Bayar</span>
+              <input id="paymentInput" type="number" min="0" step="1000" value="0" />
+            </label>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong id="total">Rp0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Kembalian</span>
+              <strong id="change">Rp0</strong>
+            </div>
+            <button id="payButton" class="primary-button">Selesaikan Transaksi</button>
+          </div>
+        </section>
+
+        <aside class="panel history-panel">
+          <div class="section-title">
+            <h2>Riwayat</h2>
+            <button id="clearHistory" class="ghost-button">Hapus</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </aside>
+      </section>
+
+      <dialog id="receiptDialog">
+        <div class="receipt">
+          <div class="receipt-head">
+            <h2>Struk Pembayaran</h2>
+            <button id="closeReceipt" class="icon-button" title="Tutup">&times;</button>
+          </div>
+          <div id="receiptContent"></div>
+          <button id="printReceipt" class="primary-button">Cetak Struk</button>
+        </div>
+      </dialog>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
